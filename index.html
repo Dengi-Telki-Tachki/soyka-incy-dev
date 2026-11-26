@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bivrWczGgE1yLO7cFt1m2DR2RfYzMt1xH5/jqDG10FQ='; style-src 'sha256-GV5nzIvzk/Xrb+gfn8NzyhH1t1R8kGfAFWg0uRWoafA='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+vUymU5Tt9874TFB+AM65TFg3CEiBLmTJZsrqj50Hd0='; style-src 'sha256-GV5nzIvzk/Xrb+gfn8NzyhH1t1R8kGfAFWg0uRWoafA='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,8 +55,9 @@
         const fragment = new URLSearchParams(hash.slice(1));
         const destinations = fragment.getAll('incy');
         const subscription = destinations[0] || '';
-        const approved = /^https:\/\/dev\.api\.soykacloud\.tech\/xray-manager\/sub\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\?format=json$/;
-        if (!fragmentCleared || destinations.length !== 1 || !approved.test(subscription) ||
+        const approved = /^https:\/\/dev\.soyka-vpm\.ru\/xray-manager\/sub\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\?format=json$/;
+        if (!fragmentCleared || destinations.length !== 1 || subscription !== subscription.trim() ||
+            !approved.test(subscription) ||
             subscription.includes('/00000000-0000-0000-0000-000000000000?')) return;
 
         const openButton = document.getElementById('open');
